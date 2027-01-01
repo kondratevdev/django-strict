@@ -21,3 +21,8 @@ python:
     - requirements: requirements.txt
     - method: pip
       path: .
+
+# Keep RTD's default environment creation and dependency installation.
+sphinx:
+  configuration: 'docs/conf.py'
+  fail_on_warning: true
