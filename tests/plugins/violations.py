@@ -5,7 +5,7 @@ from typing import Final
 
 import pytest
 
-from django_strict.violations import models, relationships, system
+from django_strict.violations import models, relationships, signals, system
 from django_strict.violations.base import (
     ASTViolation,
     BaseViolation,
@@ -18,6 +18,7 @@ VIOLATIONS_MODULES = (
     system,
     models,
     relationships,
+    signals,
 )
 
 ModuleViolations = dict[ModuleType, list[type[BaseViolation]]]

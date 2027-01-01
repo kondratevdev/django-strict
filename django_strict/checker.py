@@ -11,7 +11,7 @@ from wemake_python_styleguide.types import CheckResult
 
 from django_strict import constants
 from django_strict import version as pkg_version
-from django_strict.presets import models
+from django_strict.presets import models, signals
 from django_strict.violations import system
 
 
@@ -25,7 +25,10 @@ class Checker:
     version: ClassVar[str] = pkg_version.pkg_version
     """Package version from the installed distribution."""
 
-    _visitors: ClassVar[Sequence[VisitorClass]] = models.PRESET
+    _visitors: ClassVar[Sequence[VisitorClass]] = (
+        *models.PRESET,
+        *signals.PRESET,
+    )
 
     def __init__(
         self,

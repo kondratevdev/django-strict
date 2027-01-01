@@ -10,6 +10,7 @@ Type           Codes
 System         :ref:`DSG000 - DSG099 <system>`
 Models         :ref:`DSG100 - DSG199 <models>`
 Relationships  :ref:`DSG200 - DSG299 <relationships>`
+Signals        :ref:`DSG300 - DSG399 <signals>`
 ============== ==============================================
 
 .. toctree::
@@ -19,3 +20,4 @@ Relationships  :ref:`DSG200 - DSG299 <relationships>`
    system
    models
    relationships
+   signals

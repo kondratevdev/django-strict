@@ -38,6 +38,7 @@ SHOULD_BE_RAISED = make_immutable(
         'DSG203': 1,
         'DSG205': 1,
         'DSG206': 1,
+        'DSG301': 1,
     },
 )
 

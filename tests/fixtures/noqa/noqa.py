@@ -1,5 +1,7 @@
 from django.contrib.contenttypes.fields import GenericForeignKey, GenericRelation
 from django.db import models
+from django.db.models.signals import post_save
+from django.dispatch import receiver
 
 
 class Article(models.Model):
@@ -38,3 +40,8 @@ class Comment(models.Model):
     content_type = models.ForeignKey('contenttypes.ContentType', models.CASCADE)
     object_id = models.PositiveIntegerField()
     content_object = GenericForeignKey()  # noqa: DSG202
+
+
+@receiver(post_save, sender=Article)  # noqa: DSG301
+def notify_author(sender, instance, **kwargs):
+    pass
