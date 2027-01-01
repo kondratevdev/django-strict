@@ -1454,4 +1454,4 @@ mcp = ["mcp[cli] (>=2.0,<3.0)"]
 [metadata]
 lock-version = "2.1"
 python-versions = "^3.11"
-content-hash = "f40ae1389da25ecf7cbbaf6d85e4195d9de6a4795d34844de8654c3ccbc01dd5"
+content-hash = "0faabc34f82a53721abacf58d284436d5e7fe3553121c2b72973960708a3286f"
