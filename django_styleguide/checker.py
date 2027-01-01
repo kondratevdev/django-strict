@@ -54,7 +54,6 @@ class Checker:
             filename: module file name, might be empty if piping is used.
 
         """
-        # NOTE: Flake8 may run DSG before WPS, so prepare the AST here.
         self.tree = transform(tree)
         self.file_tokens = file_tokens
         self.filename = filename

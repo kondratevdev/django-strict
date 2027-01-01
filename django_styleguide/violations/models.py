@@ -4,6 +4,26 @@ from django_styleguide.violations.base import ASTViolation
 
 
 @final
+class ModelLifecycleMethodViolation(ASTViolation):
+    """
+    Forbid overriding model lifecycle methods.
+
+    Reasoning:
+        Custom behavior during loading, validation, or persistence makes
+        model operations harder to reason about at the call site.
+
+    Solution:
+        Move business logic to explicit services or validators.
+
+    .. versionadded:: 0.1.0
+
+    """
+
+    code = 101
+    error_template = 'Found overridden model lifecycle method: {0}'
+
+
+@final
 class TupleMetaViolation(ASTViolation):
     """
     Forbid list literals for model indexes, constraints, and ordering.

@@ -9,8 +9,6 @@ _MODEL_NAMES: Final = (
     'django.db.models.Model',
     'django.db.models.base.Model',
 )
-
-# NOTE: Keep auth bases separate so rules can target user models specifically.
 _AUTH_MODEL_NAMES: Final = (
     'AbstractUser',
     'models.AbstractUser',

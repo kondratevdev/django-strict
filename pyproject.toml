@@ -135,7 +135,13 @@ pydocstyle.convention = "google"
 [tool.ruff.lint.per-file-ignores]
 # NOTE: AST dispatch requires method names like visit_ClassDef, as in WPS.
 "django_styleguide/visitors/ast/*.py" = [ "N802" ]
-"tests/*.py" = [ "S101" ]
+"tests/*.py" = [
+  "S101",  # asserts
+  "S105",  # hardcoded passwords
+  "S404",  # subprocess calls are for tests
+  "S603",  # do not require `shell=True`
+  "S607",  # partial executable paths
+]
 
 
 [tool.codespell]
