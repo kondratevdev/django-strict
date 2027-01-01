@@ -3,4 +3,4 @@
 System
 ======
 
-.. plugincodes:: django_styleguide.violations.system
+.. plugincodes:: django_strict.violations.system

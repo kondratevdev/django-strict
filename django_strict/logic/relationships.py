@@ -4,7 +4,7 @@ from typing import Final
 
 from wemake_python_styleguide.logic.source import node_to_string
 
-from django_styleguide import constants
+from django_strict import constants
 
 _MODEL_FIELD_PREFIXES: Final = frozenset((
     '',

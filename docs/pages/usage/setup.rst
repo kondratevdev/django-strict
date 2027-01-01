@@ -9,7 +9,7 @@ From the repository root, run:
    $ python -m pip install .
    $ python -m flake8 --version
 
-Check that the plugin list includes both ``django-styleguide`` and
+Check that the plugin list includes both ``django-strict`` and
 ``wemake-python-styleguide``. Run Flake8 in your Django project directory:
 
 .. code-block:: console

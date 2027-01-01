@@ -6,13 +6,13 @@ They assume the usual Django imports for ``models``, ``settings`` and
 ``GenericForeignKey``. The checker reads names from the source without
 importing the application or resolving custom aliases.
 
-.. currentmodule:: django_styleguide.violations.relationships
+.. currentmodule:: django_strict.violations.relationships
 
 """
 
 from typing import final
 
-from django_styleguide.violations.base import ASTViolation
+from django_strict.violations.base import ASTViolation
 
 
 @final

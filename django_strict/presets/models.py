@@ -2,7 +2,7 @@ from typing import Final
 
 from wemake_python_styleguide.checker import VisitorClass
 
-from django_styleguide.visitors.ast.models import meta, methods, relationships
+from django_strict.visitors.ast.models import meta, methods, relationships
 
 PRESET: Final[tuple[VisitorClass, ...]] = (
     methods.ModelMethodsVisitor,

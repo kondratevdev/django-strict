@@ -4,8 +4,8 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from django_styleguide.violations.models import ModelLifecycleMethodViolation
-from django_styleguide.visitors.ast.models.methods import ModelMethodsVisitor
+from django_strict.violations.models import ModelLifecycleMethodViolation
+from django_strict.visitors.ast.models.methods import ModelMethodsVisitor
 
 if TYPE_CHECKING:
     from wemake_python_styleguide.options.validation import ValidatedOptions

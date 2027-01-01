@@ -3,4 +3,4 @@
 Relationships
 =============
 
-.. plugincodes:: django_styleguide.violations.relationships
+.. plugincodes:: django_strict.violations.relationships

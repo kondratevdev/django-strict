@@ -3,7 +3,7 @@ from typing import Any
 from typing_extensions import override
 from wemake_python_styleguide.violations import base
 
-from django_styleguide import constants
+from django_strict import constants
 
 
 class BaseViolation(base.BaseViolation):

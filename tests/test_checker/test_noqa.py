@@ -20,7 +20,7 @@ from typing import Final
 import pytest
 from wemake_python_styleguide.compat.constants import make_immutable
 
-from django_styleguide.violations.base import BaseViolation
+from django_strict.violations.base import BaseViolation
 
 ERROR_PATTERN = re.compile(r'(DSG\d{3})')
 IGNORED_VIOLATIONS: Final[tuple[str, ...]] = ()

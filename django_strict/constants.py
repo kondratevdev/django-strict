@@ -1,5 +1,5 @@
 """
-Define public and shared constants for django-styleguide rules.
+Define public and shared constants for django-strict rules.
 
 Add a value here when it should be public or when several modules
 use it. Keep private constants used by only one module in that module.
@@ -14,7 +14,7 @@ See also:
 from typing import Final
 
 VIOLATION_PREFIX: Final = 'DSG'
-"""Prefix for all django-styleguide violation codes."""
+"""Prefix for all django-strict violation codes."""
 
 STDIN: Final = 'stdin'
 """Used as a default filename, when it is not passed by flake8."""

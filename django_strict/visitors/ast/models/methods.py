@@ -5,9 +5,9 @@ from wemake_python_styleguide import types
 from wemake_python_styleguide.logic import nodes
 from wemake_python_styleguide.visitors import base, decorators
 
-from django_styleguide import constants
-from django_styleguide.logic import models
-from django_styleguide.violations.models import (
+from django_strict import constants
+from django_strict.logic import models
+from django_strict.violations.models import (
     ModelInitViolation,
     ModelLifecycleMethodViolation,
 )

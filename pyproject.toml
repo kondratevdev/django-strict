@@ -4,7 +4,7 @@ requires = [ "poetry-core>=2" ]
 
 
 [tool.poetry]
-name = "django-styleguide"
+name = "django-strict"
 version = "0.1.0"
 description = "Static analysis for Django conventions and architecture."
 license = "MIT"
@@ -12,7 +12,7 @@ authors = [
   "kondratevdev",
 ]
 readme = "README.md"
-repository = "https://github.com/kondratevdev/django-styleguide"
+repository = "https://github.com/kondratevdev/django-strict"
 keywords = [
   "django",
   "flake8",
@@ -138,7 +138,7 @@ pydocstyle.convention = "google"
 
 [tool.ruff.lint.per-file-ignores]
 # NOTE: AST dispatch requires method names like visit_ClassDef, as in WPS.
-"django_styleguide/visitors/ast/*.py" = [ "N802" ]
+"django_strict/visitors/ast/*.py" = [ "N802" ]
 "tests/*.py" = [
   "S101",  # asserts
   "S105",  # hardcoded passwords
@@ -211,7 +211,7 @@ addopts = [
   # Output:
   "--tb=short",
   # Coverage:
-  "--cov=django_styleguide",
+  "--cov=django_strict",
   "--cov=tests",
   "--cov-report=term-missing:skip-covered",
   "--cov-report=html",
@@ -231,4 +231,4 @@ plugins = [ "covdefaults" ]
 patch = ["subprocess"]
 
 [tool.poetry.plugins."flake8.extension"]
-DSG = "django_styleguide.checker:Checker"
+DSG = "django_strict.checker:Checker"

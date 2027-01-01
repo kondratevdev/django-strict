@@ -11,7 +11,7 @@ from sphinx.ext import autosummary
 from sphinx.ext.autodoc.directive import AutodocDirective
 from sphinx.util.docutils import SphinxDirective
 
-from django_styleguide.violations.base import BaseViolation
+from django_strict.violations.base import BaseViolation
 
 
 @final

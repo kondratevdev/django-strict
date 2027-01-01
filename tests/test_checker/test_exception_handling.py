@@ -7,8 +7,8 @@ from wemake_python_styleguide.checker import Checker as WPSChecker
 from wemake_python_styleguide.options.validation import ValidatedOptions
 from wemake_python_styleguide.visitors.base import BaseNodeVisitor
 
-from django_styleguide.checker import Checker
-from django_styleguide.violations.system import InternalErrorViolation
+from django_strict.checker import Checker
+from django_strict.violations.system import InternalErrorViolation
 
 
 class _BrokenVisitor(BaseNodeVisitor):

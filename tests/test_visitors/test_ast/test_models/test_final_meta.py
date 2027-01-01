@@ -4,8 +4,8 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from django_styleguide.violations.models import FinalMetaViolation
-from django_styleguide.visitors.ast.models.meta import ModelMetaVisitor
+from django_strict.violations.models import FinalMetaViolation
+from django_strict.visitors.ast.models.meta import ModelMetaVisitor
 
 if TYPE_CHECKING:
     from wemake_python_styleguide.options.validation import ValidatedOptions

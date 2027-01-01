@@ -9,7 +9,7 @@ when the plugin is checked out alongside your application:
 
 .. code-block:: console
 
-   $ python -m pip install ../django-styleguide
+   $ python -m pip install ../django-strict
    $ python -m flake8 --select=DSG myapp/
 
 Flake8 returns a nonzero exit status when it finds violations.
@@ -25,8 +25,8 @@ hook to the application's ``.pre-commit-config.yaml``:
    repos:
      - repo: local
        hooks:
-         - id: django-styleguide
-           name: django-styleguide
+         - id: django-strict
+           name: django-strict
            entry: python -m flake8 --select=DSG
            language: system
            types: [python]

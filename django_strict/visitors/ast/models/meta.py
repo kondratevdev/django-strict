@@ -5,9 +5,9 @@ from typing_extensions import override
 from wemake_python_styleguide.compat.functions import get_assign_targets
 from wemake_python_styleguide.visitors import base
 
-from django_styleguide import constants
-from django_styleguide.logic import decorators, models
-from django_styleguide.violations.models import (
+from django_strict import constants
+from django_strict.logic import decorators, models
+from django_strict.violations.models import (
     FinalMetaViolation,
     MetaOrderingViolation,
     TupleMetaViolation,

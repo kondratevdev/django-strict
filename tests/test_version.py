@@ -1,6 +1,6 @@
 import subprocess
 
-from django_styleguide.version import pkg_name, pkg_version
+from django_strict.version import pkg_name, pkg_version
 
 
 def test_call_flake8_version() -> None:

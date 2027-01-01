@@ -3,7 +3,7 @@ Developer's guide
 
 Flake8 passes the parsed module and tokens to the checker.
 The checker applies WPS transformations once, then runs the visitors
-registered in ``django_styleguide.presets.models.PRESET``.
+registered in ``django_strict.presets.models.PRESET``.
 
 .. mermaid::
 

@@ -1,13 +1,13 @@
 """
 System checks report failures inside the linter.
 
-.. currentmodule:: django_styleguide.violations.system
+.. currentmodule:: django_strict.violations.system
 
 """
 
 from typing import final
 
-from django_styleguide.violations.base import SimpleViolation
+from django_strict.violations.base import SimpleViolation
 
 
 @final
@@ -31,4 +31,4 @@ class InternalErrorViolation(SimpleViolation):
 
     # NOTE: Keep internal failures visible with --select=DSG.
     code = 0
-    error_template = 'Internal error in django-styleguide, see traceback'
+    error_template = 'Internal error in django-strict, see traceback'

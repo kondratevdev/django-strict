@@ -5,8 +5,8 @@ from typing import Final
 
 import pytest
 
-from django_styleguide.violations import models, relationships, system
-from django_styleguide.violations.base import (
+from django_strict.violations import models, relationships, system
+from django_strict.violations.base import (
     ASTViolation,
     BaseViolation,
     MaybeASTViolation,

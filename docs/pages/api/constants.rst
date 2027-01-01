@@ -1,4 +1,4 @@
 Constants
 =========
 
-.. automodule:: django_styleguide.constants
+.. automodule:: django_strict.constants

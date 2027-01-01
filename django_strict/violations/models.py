@@ -6,13 +6,13 @@ model's own inner ``Meta`` class without resolving inherited options.
 Examples assume imports of ``models`` from ``django.db``, ``final`` from
 ``typing`` and ``slugify`` from ``django.utils.text``.
 
-.. currentmodule:: django_styleguide.violations.models
+.. currentmodule:: django_strict.violations.models
 
 """
 
 from typing import final
 
-from django_styleguide.violations.base import ASTViolation
+from django_strict.violations.base import ASTViolation
 
 
 @final
@@ -21,7 +21,7 @@ class ModelLifecycleMethodViolation(ASTViolation):
     Forbid overriding model lifecycle methods.
 
     This covers loading, validation and persistence, including async methods.
-    See :py:data:`~django_styleguide.constants.MODEL_LIFECYCLE_METHODS`
+    See :py:data:`~django_strict.constants.MODEL_LIFECYCLE_METHODS`
     for the complete list. Constructors have a separate rule,
     :violation:`DSG102`.
 
@@ -118,7 +118,7 @@ class TupleMetaViolation(ASTViolation):
     Forbid list literals for model indexes, constraints, and ordering.
 
     The check covers the outer list literal assigned to an option in
-    :py:data:`~django_styleguide.constants.MODEL_TUPLE_META_OPTIONS`.
+    :py:data:`~django_strict.constants.MODEL_TUPLE_META_OPTIONS`.
     It leaves the inner ``fields`` argument of an index alone.
 
     Reasoning:

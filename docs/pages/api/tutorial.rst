@@ -13,7 +13,7 @@ a similar model that should pass. Add both cases under
    one-line summary, then explain the reasoning and solution.
    Include a ``versionadded`` directive.
 #. Report the violation from the visitor with ``self.add_violation``.
-   Register any new visitor in ``django_styleguide.presets.models.PRESET``.
+   Register any new visitor in ``django_strict.presets.models.PRESET``.
 #. Run the checks and review the generated summary and rule description.
 
 .. code-block:: console

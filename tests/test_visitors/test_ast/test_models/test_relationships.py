@@ -4,13 +4,13 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from django_styleguide.violations.relationships import (
+from django_strict.violations.relationships import (
     DisabledDBConstraintViolation,
     GenericRelationViolation,
     ImplicitThroughModelViolation,
     StringModelReferenceViolation,
 )
-from django_styleguide.visitors.ast.models.relationships import (
+from django_strict.visitors.ast.models.relationships import (
     ModelRelationshipsVisitor,
 )
 

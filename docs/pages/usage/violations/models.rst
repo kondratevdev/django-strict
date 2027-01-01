@@ -3,4 +3,4 @@
 Models
 ======
 
-.. plugincodes:: django_styleguide.violations.models
+.. plugincodes:: django_strict.violations.models

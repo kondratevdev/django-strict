@@ -1,4 +1,4 @@
 Checker
 =======
 
-.. automodule:: django_styleguide.checker
+.. automodule:: django_strict.checker

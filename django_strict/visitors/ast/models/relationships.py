@@ -4,9 +4,9 @@ from typing import final
 from typing_extensions import override
 from wemake_python_styleguide.visitors import base
 
-from django_styleguide import constants
-from django_styleguide.logic import models, relationships
-from django_styleguide.violations.relationships import (
+from django_strict import constants
+from django_strict.logic import models, relationships
+from django_strict.violations.relationships import (
     DisabledDBConstraintViolation,
     DoNothingOnDeleteViolation,
     GenericRelationViolation,

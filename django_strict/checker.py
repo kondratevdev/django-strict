@@ -9,10 +9,10 @@ from wemake_python_styleguide.checker import VisitorClass
 from wemake_python_styleguide.transformations.ast_tree import transform
 from wemake_python_styleguide.types import CheckResult
 
-from django_styleguide import constants
-from django_styleguide import version as pkg_version
-from django_styleguide.presets import models
-from django_styleguide.violations import system
+from django_strict import constants
+from django_strict import version as pkg_version
+from django_strict.presets import models
+from django_strict.violations import system
 
 
 @final

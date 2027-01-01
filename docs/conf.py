@@ -15,7 +15,7 @@ import tomllib
 from pathlib import Path
 from typing import cast
 
-# We need django_styleguide to be importable from here:
+# We need django_strict to be importable from here:
 _ROOT = Path('..').resolve(strict=True)
 sys.path.insert(0, str(_ROOT))
 
@@ -137,5 +137,5 @@ todo_include_todos = True
 llms_txt_uri_template = '{base_url}{docname}.html'
 
 llms_txt_code_files = [
-    '+:../django_styleguide/violations/*.py',
+    '+:../django_strict/violations/*.py',
 ]

@@ -1,4 +1,4 @@
-from django_styleguide.violations.base import BaseViolation
+from django_strict.violations.base import BaseViolation
 
 
 def test_all_unique_violation_codes(

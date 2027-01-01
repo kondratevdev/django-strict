@@ -1,4 +1,4 @@
-# django-styleguide
+# django-strict
 
 Very WIP. A Django linter in development.
 
