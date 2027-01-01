@@ -6,9 +6,9 @@ class Article(models.Model):
     title = models.CharField(max_length=200)
     comments = GenericRelation('Comment')  # noqa: DSG202
 
-    class Meta:  # noqa: DSG105
-        ordering = ['title']  # noqa: DSG106, DSG107
-        managed = False  # noqa: DSG108
+    class Meta:  # noqa: DSG106
+        ordering = ['title']  # noqa: DSG103, DSG104
+        managed = False  # noqa: DSG105
 
     def __init__(self, *args, **kwargs):  # noqa: DSG102
         super().__init__(*args, **kwargs)

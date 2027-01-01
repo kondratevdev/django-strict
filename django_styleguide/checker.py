@@ -9,6 +9,7 @@ from wemake_python_styleguide.checker import VisitorClass
 from wemake_python_styleguide.transformations.ast_tree import transform
 from wemake_python_styleguide.types import CheckResult
 
+from django_styleguide import constants
 from django_styleguide import version as pkg_version
 from django_styleguide.presets import models
 from django_styleguide.violations import system
@@ -16,19 +17,13 @@ from django_styleguide.violations import system
 
 @final
 class Checker:
-    """
-    Run Django visitors for a single Python module.
-
-    Attributes:
-        name: package name used by the checker.
-        version: package version from the installed distribution.
-        options: validated settings shared with WPS.
-        _visitors: Django visitors that are run by this checker.
-
-    """
+    """Run Django visitors for a single Python module."""
 
     name: ClassVar[str] = pkg_version.pkg_name
+    """Package name used by the checker."""
+
     version: ClassVar[str] = pkg_version.pkg_version
+    """Package version from the installed distribution."""
 
     _visitors: ClassVar[Sequence[VisitorClass]] = models.PRESET
 
@@ -36,7 +31,7 @@ class Checker:
         self,
         tree: ast.AST,
         file_tokens: Sequence[tokenize.TokenInfo],
-        filename: str = 'stdin',
+        filename: str = constants.STDIN,
     ) -> None:
         """
         Creates new checker instance.
@@ -58,7 +53,7 @@ class Checker:
         self.file_tokens = file_tokens
         self.filename = filename
         # NOTE: WPS visitors require options even for rules without settings.
-        # TODO: Drop this dependency when WPS visitors accept custom options.
+        # Drop this dependency when WPS visitors accept custom options.
         self.options = WPSChecker.options
 
     # NOTE: WPS marks Checker as final, so we mirror its run loop here

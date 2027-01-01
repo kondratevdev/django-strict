@@ -36,16 +36,16 @@ class ModelRelationshipsVisitor(base.BaseNodeVisitor):
         if field is None:
             return
 
-        if field in constants.GENERIC_RELATIONSHIP_FIELDS:
+        if field in constants.MODEL_GENERIC_RELATIONSHIP_FIELDS:
             self.add_violation(GenericRelationViolation(node, text=field))
+            # Generic relations use different constructor arguments, so the
+            # remaining checks would misinterpret their positional arguments.
             return
 
         self._check_model_references(node, field)
         self._check_db_constraint(node, field)
-        if field == 'ManyToManyField':
-            self._check_through(node)
-        else:
-            self._check_on_delete(node)
+        self._check_on_delete(node, field)
+        self._check_through(node, field)
 
     def _check_model_references(self, node: ast.Call, field: str) -> None:
         references = relationships.get_model_references(node, field)
@@ -58,12 +58,12 @@ class ModelRelationshipsVisitor(base.BaseNodeVisitor):
         if isinstance(constraint, ast.Constant) and constraint.value is False:
             self.add_violation(DisabledDBConstraintViolation(constraint))
 
-    def _check_on_delete(self, node: ast.Call) -> None:
-        policy = relationships.get_do_nothing(node)
+    def _check_on_delete(self, node: ast.Call, field: str) -> None:
+        policy = relationships.get_do_nothing(node, field)
         if policy is not None:
             self.add_violation(DoNothingOnDeleteViolation(policy))
 
-    def _check_through(self, node: ast.Call) -> None:
-        implicit = relationships.get_implicit_through(node)
+    def _check_through(self, node: ast.Call, field: str) -> None:
+        implicit = relationships.get_implicit_through(node, field)
         if implicit is not None:
             self.add_violation(ImplicitThroughModelViolation(implicit))

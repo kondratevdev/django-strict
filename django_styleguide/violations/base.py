@@ -3,6 +3,8 @@ from typing import Any
 from typing_extensions import override
 from wemake_python_styleguide.violations import base
 
+from django_styleguide import constants
+
 
 class BaseViolation(base.BaseViolation):
     """
@@ -23,9 +25,8 @@ class BaseViolation(base.BaseViolation):
             return
 
         original = cls.full_code
-        # WPS hardcodes its prefix in the final _full_code() method.
-        # TODO: Remove both replacements when WPS supports custom prefixes.
-        cls.full_code = original.replace('WPS', 'DSG', 1)
+        # NOTE: WPS hardcodes its prefix in the final _full_code() method.
+        cls.full_code = original.replace('WPS', constants.VIOLATION_PREFIX, 1)
         # WPS also embeds the original code in the generated docstring.
         assert cls.__doc__ is not None  # noqa: S101
         cls.__doc__ = cls.__doc__.replace(original, cls.full_code, 1)

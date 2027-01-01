@@ -1,13 +1,38 @@
-.. mdinclude:: ../README.md
+.. include:: ../README.md
+   :parser: myst_parser.sphinx_
 
-Contents
---------
 
 .. toctree::
   :maxdepth: 1
-  :caption: Changelog
+  :caption: User guide:
+  :hidden:
 
-  pages/changelog.rst
+  pages/usage/setup.rst
+  pages/usage/configuration.rst
+  pages/usage/violations/index.rst
+
+
+.. toctree::
+  :maxdepth: 1
+  :caption: Integrations:
+  :hidden:
+
+  pages/usage/integrations/index.rst
+
+
+.. toctree::
+  :maxdepth: 2
+  :caption: Developer's guide:
+  :hidden:
+
+  pages/api/index.rst
+
+.. toctree::
+  :maxdepth: 1
+  :caption: Changelog:
+  :hidden:
+
+  pages/changelog/index.rst
 
 
 Indices and tables

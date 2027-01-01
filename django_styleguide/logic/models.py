@@ -34,6 +34,9 @@ def has_model_base(defn: ast.ClassDef) -> bool:
 
 def get_model_meta(defn: ast.ClassDef) -> ast.ClassDef | None:
     """Find the model's own Meta declaration."""
+    if not has_model_base(defn):
+        return None
+
     # NOTE: Only direct children configure this model, so avoid ast.walk().
     for child in defn.body:
         if isinstance(child, ast.ClassDef) and child.name == 'Meta':

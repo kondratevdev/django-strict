@@ -22,11 +22,10 @@ class ModelMetaVisitor(base.BaseNodeVisitor):
     @override
     def visit_ClassDef(self, node: ast.ClassDef) -> None:
         """Check explicit Meta declarations on recognized models."""
-        if models.has_model_base(node):
-            meta = models.get_model_meta(node)
-            if meta is not None:
-                self._check_final(meta)
-                self._check_meta_options(meta)
+        meta = models.get_model_meta(node)
+        if meta is not None:
+            self._check_final(meta)
+            self._check_meta_options(meta)
         self.generic_visit(node)
 
     def _check_meta_options(self, meta: ast.ClassDef) -> None:
@@ -59,7 +58,7 @@ class ModelMetaVisitor(base.BaseNodeVisitor):
         for target in get_assign_targets(node):
             if (
                 isinstance(target, ast.Name)
-                and target.id == constants.META_ORDERING_OPTION
+                and target.id == constants.MODEL_META_ORDERING_OPTION
             ):
                 self.add_violation(MetaOrderingViolation(target))
                 return
@@ -71,7 +70,7 @@ class ModelMetaVisitor(base.BaseNodeVisitor):
         for target in get_assign_targets(node):
             if (
                 isinstance(target, ast.Name)
-                and target.id in constants.TUPLE_META_OPTIONS
+                and target.id in constants.MODEL_TUPLE_META_OPTIONS
             ):
                 self.add_violation(TupleMetaViolation(node.value))
                 return

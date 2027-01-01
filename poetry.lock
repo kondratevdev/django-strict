@@ -20,6 +20,31 @@ dev = ["pillow", "pkginfo (>=1.10)", "playwright", "pre-commit", "setuptools", "
 tests = ["hypothesis", "pytest"]
 
 [[package]]
+name = "added-value"
+version = "0.24.0"
+description = "Sphinx extension for embedding values extracted from Python modules"
+optional = false
+python-versions = "*"
+groups = ["docs"]
+files = [
+    {file = "added-value-0.24.0.tar.gz", hash = "sha256:4c71f756db1589b596a0f2a35c8a35ddd86dd70b9335504c9ee29e2b95d40440"},
+    {file = "added_value-0.24.0-py2.py3-none-any.whl", hash = "sha256:637464409e84759cfae1d3809a944ac000d0655bffd46bed958ffb5b8569c1f8"},
+]
+
+[package.dependencies]
+docutils = "*"
+les-iterables = ">=0.6.0"
+more-itertools = "*"
+natsort = "*"
+six = "*"
+sphinx = "*"
+
+[package.extras]
+dev = ["build", "bumpversion", "twine", "wheel"]
+doc = ["better-apidoc", "sphinx", "sphinx-rtd-theme"]
+test = ["beautifulsoup4", "hypothesis", "pytest"]
+
+[[package]]
 name = "alabaster"
 version = "1.0.0"
 description = "A light, configurable Sphinx theme"
@@ -515,6 +540,26 @@ MarkupSafe = ">=2.0"
 i18n = ["Babel (>=2.7)"]
 
 [[package]]
+name = "les-iterables"
+version = "1.15.0"
+description = "Iterable processing functions"
+optional = false
+python-versions = "*"
+groups = ["docs"]
+files = [
+    {file = "les_iterables-1.15.0-py3-none-any.whl", hash = "sha256:4ed282db047428db00feac24b20b0ee0f8d91d180b002317bf72aa465368eead"},
+    {file = "les_iterables-1.15.0.tar.gz", hash = "sha256:47d2c76ca5b69b25feaa88a86dc72044523d2c313ff8c735af917f1f8e5a4d7c"},
+]
+
+[package.dependencies]
+more-itertools = "*"
+
+[package.extras]
+dev = ["bumpversion"]
+doc = ["better-apidoc", "sphinx", "sphinx-rtd-theme"]
+test = ["coverage", "hypothesis", "pytest", "pytest-cov", "tox"]
+
+[[package]]
 name = "librt"
 version = "0.17.0"
 description = "Mypyc runtime library"
@@ -819,6 +864,18 @@ files = [
 ]
 
 [[package]]
+name = "more-itertools"
+version = "11.2.1"
+description = "More routines for operating on iterables, beyond itertools"
+optional = false
+python-versions = ">=3.11"
+groups = ["docs"]
+files = [
+    {file = "more_itertools-11.2.1-py3-none-any.whl", hash = "sha256:35a7377edd1dd6608dcb2cdf534ded55ea32d49448875ad042cd3f879fb1ded0"},
+    {file = "more_itertools-11.2.1.tar.gz", hash = "sha256:cbf08fd0af284dc69718b9b76a8e6203df624d70209ea511e4219d350c856f63"},
+]
+
+[[package]]
 name = "mypy"
 version = "2.5.0"
 description = "Optional static typing for Python"
@@ -935,6 +992,22 @@ linkify = ["linkify-it-py (>=2.0,<3.0)"]
 rtd = ["ipython", "sphinx (>=8)", "sphinx-autodoc2 (>=0.5.0,<0.6.0)", "sphinx-book-theme (>=1.1,<2.0)", "sphinx-copybutton", "sphinx-design", "sphinx-pyscript", "sphinx-syntax-example (>=0.2.0,<0.3.0)", "sphinx-tippy (>=0.4.3)", "sphinx-togglebutton", "sphinxext-opengraph (>=0.13.0,<0.14.0)", "sphinxext-rediraffe (>=0.3.0,<0.4.0)"]
 testing = ["beautifulsoup4", "coverage[toml]", "defusedxml", "pygments (<2.22)", "pytest (>=9,<10)", "pytest-cov", "pytest-param-files (>=0.6.0,<0.7.0)", "pytest-regressions", "sphinx-pytest (>=0.3.0,<0.4.0)"]
 testing-docutils = ["pygments", "pytest (>=9,<10)", "pytest-param-files (>=0.6.0,<0.7.0)"]
+
+[[package]]
+name = "natsort"
+version = "8.4.0"
+description = "Simple yet flexible natural sorting in Python."
+optional = false
+python-versions = ">=3.7"
+groups = ["docs"]
+files = [
+    {file = "natsort-8.4.0-py3-none-any.whl", hash = "sha256:4732914fb471f56b5cce04d7bae6f164a592c7712e1c85f9ef585e197299521c"},
+    {file = "natsort-8.4.0.tar.gz", hash = "sha256:45312c4a0e5507593da193dedd04abb1469253b601ecaf63445ad80f0a1ea581"},
+]
+
+[package.extras]
+fast = ["fastnumbers (>=2.0.0)"]
+icu = ["PyICU (>=1.0.0)"]
 
 [[package]]
 name = "packaging"
@@ -1223,6 +1296,18 @@ files = [
 ]
 
 [[package]]
+name = "six"
+version = "1.17.0"
+description = "Python 2 and 3 compatibility utilities"
+optional = false
+python-versions = "!=3.0.*,!=3.1.*,!=3.2.*,>=2.7"
+groups = ["docs"]
+files = [
+    {file = "six-1.17.0-py2.py3-none-any.whl", hash = "sha256:4721f391ed90541fddacab5acf947aa0d3dc7d27b2e1e8eda2be8970586c3274"},
+    {file = "six-1.17.0.tar.gz", hash = "sha256:ff70335d468e7eb6ec65b95b99d3a2836546063f63acc5171de367e834932a81"},
+]
+
+[[package]]
 name = "snowballstemmer"
 version = "3.1.1"
 description = "This package provides 36 stemmers for 34 languages generated from Snowball algorithms."
@@ -1365,6 +1450,21 @@ sphinx = ">=4.0"
 docs = ["furo", "ipython", "myst-parser", "sphinx-copybutton", "sphinx-inline-tabs"]
 
 [[package]]
+name = "sphinx-llms-txt"
+version = "0.8.0"
+description = "llms-full.txt generator for Sphinx"
+optional = false
+python-versions = "*"
+groups = ["docs"]
+files = [
+    {file = "sphinx_llms_txt-0.8.0-py3-none-any.whl", hash = "sha256:ee07d88231712e9b39f15106be39033ba5e429b0aaaaf1a22b1816a104de9713"},
+    {file = "sphinx_llms_txt-0.8.0.tar.gz", hash = "sha256:566abb74806e4f97d7d2648a16f94c87ab8847bbdff9f769ed89a9d993fcdadd"},
+]
+
+[package.dependencies]
+sphinx = "*"
+
+[[package]]
 name = "sphinxcontrib-applehelp"
 version = "2.0.0"
 description = "sphinxcontrib-applehelp is a Sphinx extension which outputs Apple help books"
@@ -1429,6 +1529,26 @@ files = [
 
 [package.extras]
 test = ["flake8", "mypy", "pytest"]
+
+[[package]]
+name = "sphinxcontrib-mermaid"
+version = "2.1.1"
+description = "Mermaid diagrams in your Sphinx-powered docs"
+optional = false
+python-versions = ">=3.10"
+groups = ["docs"]
+files = [
+    {file = "sphinxcontrib_mermaid-2.1.1-py3-none-any.whl", hash = "sha256:3b9ac1a8e0b5154dec3c0acf9b5c54dd9ba58540e416f20858c300814c25648f"},
+    {file = "sphinxcontrib_mermaid-2.1.1.tar.gz", hash = "sha256:f8d7f1b2f0ad69b7ebdd5cbf532fb4ee107893b5373bc2d0e9634089c0b2cfee"},
+]
+
+[package.dependencies]
+jinja2 = "*"
+pyyaml = "*"
+sphinx = "*"
+
+[package.extras]
+test = ["defusedxml", "myst-parser", "pytest", "ruff", "sphinx"]
 
 [[package]]
 name = "sphinxcontrib-qthelp"
@@ -1518,4 +1638,4 @@ mcp = ["mcp[cli] (>=2.0,<3.0)"]
 [metadata]
 lock-version = "2.1"
 python-versions = "^3.11"
-content-hash = "ebfcfff4000c94364031fa575f3fea97f2a3fb05427b8a0f2ee9dee60c7eb8a5"
+content-hash = "1f3762884147004bfb52a4ecd44e1bdba9019fb39b18de517afa79c049c97e20"

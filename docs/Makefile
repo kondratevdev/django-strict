@@ -3,7 +3,7 @@
 
 # You can set these variables from the command line.
 SPHINXOPTS = -W
-SPHINXBUILD = python -msphinx
+SPHINXBUILD = sphinx-build
 SPHINXPROJ = django-styleguide
 SOURCEDIR = .
 BUILDDIR = _build

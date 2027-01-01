@@ -29,10 +29,10 @@ SHOULD_BE_RAISED = make_immutable(
         'DSG000': 0,  # Internal checker error.
         'DSG101': 1,
         'DSG102': 1,
+        'DSG103': 1,
+        'DSG104': 1,
         'DSG105': 1,
         'DSG106': 1,
-        'DSG107': 1,
-        'DSG108': 1,
         'DSG201': 2,
         'DSG202': 2,
         'DSG203': 1,

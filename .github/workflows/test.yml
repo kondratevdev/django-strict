@@ -49,6 +49,12 @@ jobs:
       run: |
         make test
 
+    - name: Build documentation
+      if: matrix.python-version == '3.12'
+      run: |
+        poetry install --with docs
+        make docs
+
     # Upload coverage to codecov: https://codecov.io/
     - name: Upload coverage to Codecov
       uses: codecov/codecov-action@v7

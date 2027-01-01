@@ -26,3 +26,7 @@ package: ## Check package dependencies with pip
 
 .PHONY: test
 test: lint package unit ## Run all checks (lint, unit, package)
+
+.PHONY: docs
+docs: ## Build the documentation and fail on warnings
+	$(POETRY) run $(MAKE) -C docs html
