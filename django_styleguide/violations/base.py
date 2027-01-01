@@ -27,8 +27,8 @@ class BaseViolation(base.BaseViolation):
         # TODO: Remove both replacements when WPS supports custom prefixes.
         cls.full_code = original.replace('WPS', 'DSG', 1)
         # WPS also embeds the original code in the generated docstring.
-        if cls.__doc__:
-            cls.__doc__ = cls.__doc__.replace(original, cls.full_code, 1)
+        assert cls.__doc__ is not None  # noqa: S101
+        cls.__doc__ = cls.__doc__.replace(original, cls.full_code, 1)
 
 
 class ASTViolation(BaseViolation, base.ASTViolation):

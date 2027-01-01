@@ -24,6 +24,28 @@ class ModelLifecycleMethodViolation(ASTViolation):
 
 
 @final
+class ModelInitViolation(ASTViolation):
+    """
+    Forbid overriding ``__init__`` on Django models.
+
+    Reasoning:
+        Django calls the model constructor when loading rows from the
+        database. Changing its signature can break queries, and any extra
+        work runs once per instance.
+
+    Solution:
+        Use field defaults for initial values or a manager method for
+        custom creation logic.
+
+    .. versionadded:: 0.1.0
+
+    """
+
+    code = 102
+    error_template = 'Found overridden model __init__ method'
+
+
+@final
 class TupleMetaViolation(ASTViolation):
     """
     Forbid list literals for model indexes, constraints, and ordering.

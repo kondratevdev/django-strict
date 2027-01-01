@@ -1,10 +1,11 @@
 import ast
-from typing import Final, final
+from typing import final
 
 from typing_extensions import override
 from wemake_python_styleguide.compat.functions import get_assign_targets
 from wemake_python_styleguide.visitors import base
 
+from django_styleguide import constants
 from django_styleguide.logic import decorators, models
 from django_styleguide.violations.models import (
     FinalMetaViolation,
@@ -12,14 +13,6 @@ from django_styleguide.violations.models import (
     TupleMetaViolation,
     UnmanagedModelViolation,
 )
-
-_MANAGED_OPTION: Final = 'managed'
-_ORDERING_OPTION: Final = 'ordering'
-_TUPLE_META_OPTIONS: Final = frozenset((
-    'indexes',
-    'constraints',
-    _ORDERING_OPTION,
-))
 
 
 @final
@@ -55,7 +48,7 @@ class ModelMetaVisitor(base.BaseNodeVisitor):
             return
 
         for target in get_assign_targets(node):
-            if isinstance(target, ast.Name) and target.id == _MANAGED_OPTION:
+            if isinstance(target, ast.Name) and target.id == 'managed':
                 self.add_violation(UnmanagedModelViolation(target))
                 return
 
@@ -64,7 +57,10 @@ class ModelMetaVisitor(base.BaseNodeVisitor):
             return
 
         for target in get_assign_targets(node):
-            if isinstance(target, ast.Name) and target.id == _ORDERING_OPTION:
+            if (
+                isinstance(target, ast.Name)
+                and target.id == constants.META_ORDERING_OPTION
+            ):
                 self.add_violation(MetaOrderingViolation(target))
                 return
 
@@ -75,7 +71,7 @@ class ModelMetaVisitor(base.BaseNodeVisitor):
         for target in get_assign_targets(node):
             if (
                 isinstance(target, ast.Name)
-                and target.id in _TUPLE_META_OPTIONS
+                and target.id in constants.TUPLE_META_OPTIONS
             ):
                 self.add_violation(TupleMetaViolation(node.value))
                 return

@@ -50,6 +50,7 @@ sphinx-autodoc-typehints = "^3.0"
 
 
 [tool.ruff]
+extend-exclude = ["tests/fixtures/**"]
 target-version = "py311"
 line-length = 80
 # Ruff config: https://docs.astral.sh/ruff/settings
@@ -174,6 +175,7 @@ extend-exclude = [
 
 
 [tool.mypy]
+exclude = ["^tests/fixtures/"]
 warn_unreachable = true
 enable_error_code = [
   "deprecated",
@@ -215,12 +217,14 @@ addopts = [
   "--cov-fail-under=100",
   # Ignores:
   "--ignore=docs",
+  "--ignore=tests/fixtures",
 ]
 
 
 [tool.coverage.run]
 # Covdefaults: https://pypi.org/project/covdefaults
 plugins = [ "covdefaults" ]
+patch = ["subprocess"]
 
 [tool.poetry.plugins."flake8.extension"]
 DSG = "django_styleguide.checker:Checker"

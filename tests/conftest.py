@@ -1,3 +1,4 @@
+import pathlib
 from collections import namedtuple
 from collections.abc import Callable
 from typing import Any
@@ -6,9 +7,21 @@ import pytest
 from wemake_python_styleguide.options.config import Configuration
 
 pytest_plugins = [
+    'tests.plugins.violations',
     'tests.plugins.compile_code',
     'tests.plugins.ast_tree',
 ]
+
+
+@pytest.fixture(scope='session')
+def absolute_path() -> Callable[..., pathlib.Path]:
+    """Fixture to create full path relative to `conftest.py` inside tests."""
+
+    def factory(*files: str) -> pathlib.Path:
+        dirname = pathlib.Path(__file__).parent
+        return dirname.joinpath(*files)
+
+    return factory
 
 
 @pytest.fixture(scope='session')
@@ -19,7 +32,6 @@ def options() -> Callable[..., Any]:
         for option in Configuration._options  # noqa: SLF001
     }
 
-    # NOTE: WPS builds the field names dynamically from its configuration.
     Options = namedtuple('options', default_values.keys())  # type: ignore[misc]
 
     def factory(**kwargs: Any) -> Any:
